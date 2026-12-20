@@ -122,11 +122,11 @@ Para continuarmos no seu ritmo: esse código faz parte de algum ambiente de estu
 # Motivação e alterações
 Dessa forma, além de auxiliar na análise da vulnerabilidade, o agente também verifica conteúdos que podem auxiliar no aprendizado, e pergunta se o estudante deseja aprender mais sobre o assunto, de forma a também expandir seu conhecimento. Se mais de uma vulnerabilidade for identificada, o agente pergunta qual delas o estudante deseja aprofundar seus conhecimentos. A razão para isso, é para não só conscientizar o estudante sobre o problema, mas também incentivá-lo a expandir seu conhecimento no assunto, de forma a adquirir mais autonomia e pensamento crítico a respeito do assunto.
 Arquivos alterados:
-./knowledge/security-basics.md
-./vulnerability-analysis/README.md
-./vulnerability-analysis/SKILLS.md
-./AGENTS.md
-./README.md
+- ./knowledge/security-basics.md
+- ./vulnerability-analysis/README.md
+- ./vulnerability-analysis/SKILLS.md
+- ./AGENTS.md
+- ./README.md
 
 
 
