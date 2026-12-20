@@ -10,12 +10,12 @@ Ran find app.py and skill file
 Analyzed SKILL.md:L1-174
 Analyzed app.py:L1-14
 
-I checked [app.py](file:///f:/Santander%20Bootcamp%20Git/dio-agent-main2/agent/app.py). Here is a defensive security review of what is happening in the code.
+I checked [app.py](./agent/app.py). Here is a defensive security review of what is happening in the code.
 
 ---
 
 ### Summary
-The main security concern in [app.py](file:///f:/Santander%20Bootcamp%20Git/dio-agent-main2/agent/app.py#L11-L14) is an **attempted string interpolation inside a SQL query** in `select(name)` (line 13). Right now, because the string is missing an `f` prefix, it doesn't even substitute `name`—it literally searches for the text `'{name}'`. However, if someone "fixes" that by adding `f"..."`, it introduces a **SQL Injection** vulnerability.
+The main security concern in [app.py](.2/agent/app.py#L11-L14) is an **attempted string interpolation inside a SQL query** in `select(name)` (line 13). Right now, because the string is missing an `f` prefix, it doesn't even substitute `name`—it literally searches for the text `'{name}'`. However, if someone "fixes" that by adding `f"..."`, it introduces a **SQL Injection** vulnerability.
 
 ---
 
@@ -29,7 +29,7 @@ The main security concern in [app.py](file:///f:/Santander%20Bootcamp%20Git/dio-
 ### Impact & Risk
 - **Current state:** Because line 13 is `"SELECT name FROM sqlite_master WHERE name = '{name}'"` (without `f`), it is a **bug** rather than an exploitable injection today.
 - **If `f"..."` is added:** **High severity** (if `name` comes from user input, such as a web form or API). An attacker could manipulate `name` to alter the `WHERE` clause and extract metadata from `sqlite_master` (such as table and column names).
-- **Additional design note:** On [line 2](file:///f:/Santander%20Bootcamp%20Git/dio-agent-main2/agent/app.py#L2), `con = sqlite3.connect("tutorial.db")` opens a global database connection at import time without closing it or using a context manager, which can lead to resource leaks or threading errors if this grows into a web application.
+- **Additional design note:** On [line 2](./agent/app.py#L2), `con = sqlite3.connect("tutorial.db")` opens a global database connection at import time without closing it or using a context manager, which can lead to resource leaks or threading errors if this grows into a web application.
 
 ---
 
@@ -69,13 +69,13 @@ Analyzed SKILL.MD:L1-178
 Analyzed app.py:L1-14
 Analyzed security-basics.md:L1-16
 
-Encontrei o arquivo em [app.py](file:///f:/Santander%20Bootcamp%20Git/dio-agent-main2/agent/app.py) e fiz uma análise defensiva dele.
+Encontrei o arquivo em [app.py](./agent/app.py) e fiz uma análise defensiva dele.
 
 ## Resumo
 
-O ponto principal de atenção está na função `select(name)` ([app.py](file:///f:/Santander%20Bootcamp%20Git/dio-agent-main2/agent/app.py#L11-L14)). Hoje ela tem um bug (falta o `f` de f-string, então ela busca literalmente pelo texto `"{name}"`), mas a estrutura dela aponta para um padrão perigoso que leva à **Injeção de SQL (SQL Injection)**.
+O ponto principal de atenção está na função `select(name)` ([app.py](./agent/app.py#L11-L14)). Hoje ela tem um bug (falta o `f` de f-string, então ela busca literalmente pelo texto `"{name}"`), mas a estrutura dela aponta para um padrão perigoso que leva à **Injeção de SQL (SQL Injection)**.
 
-Além disso, a conexão com o banco (`con = sqlite3.connect("tutorial.db")` na [linha 2](file:///f:/Santander%20Bootcamp%20Git/dio-agent-main2/agent/app.py#L2)) é aberta globalmente ao importar o arquivo e nunca é fechada, o que pode causar problemas de disponibilidade e vazamento de recursos em aplicações maiores.
+Além disso, a conexão com o banco (`con = sqlite3.connect("tutorial.db")` na [linha 2](./agent/app.py#L2)) é aberta globalmente ao importar o arquivo e nunca é fechada, o que pode causar problemas de disponibilidade e vazamento de recursos em aplicações maiores.
 
 ## Conceito
 
@@ -120,4 +120,12 @@ Para continuarmos no seu ritmo: esse código faz parte de algum ambiente de estu
 
 ---
 
-Dessa forma, além de auxiliar na análise da vulnerabilidade, o agente também verifica conteúdos que podem auxiliar no aprendizado, e pergunta se o estudante deseja aprender mais sobre o assunto, de forma a também expandir seu conhecimento. Se mais de uma vulnerabilidade for identificada, o agente pergunta qual delas o estudante deseja aprofundar seus conhecimentos.
+Dessa forma, além de auxiliar na análise da vulnerabilidade, o agente também verifica conteúdos que podem auxiliar no aprendizado, e pergunta se o estudante deseja aprender mais sobre o assunto, de forma a também expandir seu conhecimento. Se mais de uma vulnerabilidade for identificada, o agente pergunta qual delas o estudante deseja aprofundar seus conhecimentos. A razão para isso, é para não só conscientizar o estudante sobre o problema, mas também incentivá-lo a expandir seu conhecimento no assunto, de forma a adquirir mais autonomia e pensamento crítico a respeito do assunto.
+Arquivos alterados:
+./knowledge/security-basics.md
+./vulnerability-analysis/README.md
+./vulnerability-analysis/SKILLS.md
+./AGENTS.md
+./README.md
+
+
